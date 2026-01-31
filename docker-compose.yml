@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  speedtype:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: speedtype-app
+    ports:
+      - "80:80"
+    environment:
+      - TZ=UTC
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 5s
+    networks:
+      - speedtype-network
+
+networks:
+  speedtype-network:
+    driver: bridge

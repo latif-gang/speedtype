@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SpeedType - Futuristic Typing Speed Test</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-container">
+                <h1 class="logo">⚡ SpeedType</h1>
+                <p class="tagline">Velocity Redefined</p>
+            </div>
+            <div class="stats-header">
+                <div class="stat-badge">
+                    <span class="label">WPM</span>
+                    <span class="value" id="headerWpm">0</span>
+                </div>
+                <div class="stat-badge">
+                    <span class="label">ACC</span>
+                    <span class="value" id="headerAcc">100%</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Words Display -->
+            <div class="words-container">
+                <div class="words" id="words"></div>
+            </div>
+
+            <!-- Input Field -->
+            <div class="input-wrapper">
+                <input 
+                    type="text" 
+                    id="input" 
+                    class="typing-input" 
+                    placeholder="Click here and start typing..."
+                    spellcheck="false"
+                    autocomplete="off"
+                >
+            </div>
+
+            <!-- Timer and Stats -->
+            <div class="timer-section">
+                <div class="timer-display">
+                    <svg class="timer-svg" viewBox="0 0 100 100">
+                        <circle class="timer-circle-bg" cx="50" cy="50" r="45"></circle>
+                        <circle class="timer-circle" cx="50" cy="50" r="45" id="timerCircle"></circle>
+                    </svg>
+                    <div class="timer-text">
+                        <span class="time" id="timer">60</span>
+                        <span class="timer-label">sec</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Results Panel -->
+            <div class="results-panel" id="resultsPanel" style="display: none;">
+                <h2>Test Complete!</h2>
+                <div class="results-grid">
+                    <div class="result-card">
+                        <div class="result-value" id="finalWpm">0</div>
+                        <div class="result-label">Words Per Minute</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="finalAcc">100%</div>
+                        <div class="result-label">Accuracy</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="finalChars">0</div>
+                        <div class="result-label">Characters</div>
+                    </div>
+                    <div class="result-card">
+                        <div class="result-value" id="finalTime">60s</div>
+                        <div class="result-label">Time</div>
+                    </div>
+                </div>
+                <button class="restart-btn" id="restartBtn">Try Again</button>
+            </div>
+
+            <!-- Controls -->
+            <div class="controls">
+                <button class="control-btn" id="resetBtn" title="Reset test">
+                    <span class="icon">↻</span> Reset
+                </button>
+                <select class="control-select" id="timeSelect">
+                    <option value="15">15s</option>
+                    <option value="30">30s</option>
+                    <option value="60" selected>60s</option>
+                    <option value="120">2m</option>
+                </select>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Test your typing speed • Achieve your potential • Break your records</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
